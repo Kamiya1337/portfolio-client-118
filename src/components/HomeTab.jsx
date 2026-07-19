@@ -6,7 +6,7 @@ export default function HomeTab() {
   const { student, overview, projects } = portfolioData;
   const completedReports = projects.filter((project) => project.report && project.report !== 'Sẽ cập nhật sau' && project.report !== 'Không yêu cầu').length;
   const profileCards = [
-    ['Profile', 'Trọng tâm học tập', 'Tiếng Việt và Văn hoá Nhật Bản, văn hóa Nhật Bản và năng lực giao tiếp trong môi trường học thuật hiện đại.', Languages],
+    ['Profile', 'Trọng tâm học tập', 'Tiếng Việt và Văn hoá Anh, văn hóa Anh và năng lực giao tiếp trong môi trường học thuật hiện đại.', Languages],
     ['Objective', 'Mục tiêu học phần', 'Thành thạo công cụ số, biết đánh giá thông tin và sử dụng AI như một trợ lý học tập có trách nhiệm.', Bot],
     ['Purpose', 'Lý do xây dựng portfolio', 'Hệ thống hóa sản phẩm, minh chứng tiến bộ và nhìn lại hành trình phát triển kỹ năng.', Sparkles],
     ['Skills', 'Kỹ năng mũi nhọn', student.skills.join(' · '), Globe2],
@@ -36,7 +36,7 @@ export default function HomeTab() {
               <span className="mt-1 block font-serif italic font-normal text-academic-deep-rose whitespace-nowrap text-[0.94em]">{student.name}</span>
             </h1>
             <p className="mt-6 max-w-3xl text-wrap font-serif text-2xl italic leading-snug text-academic-warning md:text-[2rem]">
-              Japanese Language & Culture Learning Portfolio
+              English Language & Culture Learning Portfolio
             </p>
             <p className="mt-8 max-w-2xl text-lg leading-8 text-academic-muted font-normal">
               {student.bio}
@@ -126,7 +126,7 @@ export default function HomeTab() {
             <div className="space-y-3 px-1">
               <div className="flex items-center justify-between gap-6">
                 <span className="section-kicker">Student ID</span>
-                <span className="font-serif text-lg font-bold text-academic-deep-rose">25042276</span>
+                <span className="font-serif text-lg font-bold text-academic-deep-rose">25040898</span>
               </div>
               <div className="flex items-start justify-between gap-4">
                 <span className="section-kicker shrink-0 mt-0.5">Affiliation</span>
@@ -173,7 +173,7 @@ export default function HomeTab() {
               <dl className="mt-8 space-y-5">
                 {[
                   ['Họ tên', student.name],
-                  ['MSSV', '25042276'],
+                  ['MSSV', '25040898'],
                   ['Khóa', student.id],
                   ['Cơ sở', 'ULIS - VNU'],
                 ].map(([label, value]) => (
@@ -184,7 +184,7 @@ export default function HomeTab() {
                 ))}
               </dl>
               <p className="mt-8 border-l-2 border-academic-deep-rose/40 pl-5 font-serif text-xl italic leading-8 text-academic-warning">
-                Japanese Language & Culture Learning Portfolio
+                English Language & Culture Learning Portfolio
               </p>
             </div>
           </aside>

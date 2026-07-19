@@ -108,8 +108,16 @@ export default function ProjectsTab() {
           <div className="grid gap-6 p-8 pt-0 md:p-12 md:pt-0 lg:grid-cols-2">
             <div className="space-y-6">
               <div className="rounded-[28px] border border-white/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl">
-                <span className="section-kicker">Mục tiêu</span>
-                <p className="mt-4 leading-7 text-academic-muted font-normal">{selectedProject.target}</p>
+                <span className="section-kicker">Mục tiêu nhiệm vụ</span>
+                {selectedProject.targets ? (
+                  <ul className="mt-4 space-y-2.5 text-sm leading-7 text-academic-muted font-normal list-disc pl-5">
+                    {selectedProject.targets.map((targetItem, idx) => (
+                      <li key={idx}>{targetItem}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-4 leading-7 text-academic-muted font-normal">{selectedProject.target}</p>
+                )}
               </div>
               <div className="rounded-[28px] border border-white/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl">
                 <span className="section-kicker">Kỹ năng</span>
@@ -122,11 +130,25 @@ export default function ProjectsTab() {
                 </div>
               </div>
             </div>
-            <div className="grid gap-6">
-              <div className="rounded-[28px] border border-white/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl">
-                <span className="section-kicker">Quá trình thực hiện</span>
-                <p className="mt-4 text-sm leading-8 text-academic-muted font-normal">{selectedProject.process}</p>
-              </div>
+
+            <div className="space-y-6">
+              {selectedProject.summarySections ? (
+                selectedProject.summarySections.map((sec, secIdx) => (
+                  <div key={secIdx} className="rounded-[28px] border border-white/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl">
+                    <span className="section-kicker">{sec.title}</span>
+                    <ul className="mt-4 space-y-2.5 text-sm leading-7 text-academic-muted font-normal list-disc pl-5">
+                      {sec.content.map((item, itemIdx) => (
+                        <li key={itemIdx}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              ) : (
+                <div className="rounded-[28px] border border-white/60 bg-white/50 p-7 shadow-sm backdrop-blur-xl">
+                  <span className="section-kicker">Quá trình thực hiện</span>
+                  <p className="mt-4 text-sm leading-8 text-academic-muted font-normal">{selectedProject.process}</p>
+                </div>
+              )}
             </div>
           </div>
 

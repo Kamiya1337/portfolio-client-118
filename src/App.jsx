@@ -103,7 +103,7 @@ export default function App() {
             </span>
             <span className="hidden min-w-0 sm:block">
               <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-academic-deep-rose">
-                Japanese Language Portfolio
+                English Language Portfolio
               </span>
               <span className="block truncate text-[11px] font-semibold text-academic-muted">
                 Công nghệ số & AI · ULIS - VNU
@@ -215,13 +215,13 @@ export default function App() {
               </div>
             </div>
             <p className="mt-6 max-w-xl text-sm leading-7 text-academic-muted">
-              Japanese Language & Culture Learning Portfolio · 2025-2026
+              English Language & Culture Learning Portfolio · 2025-2026
             </p>
           </div>
           <div className="grid gap-3 text-sm text-academic-muted sm:grid-cols-2 md:text-right">
             <div className="flex items-center gap-2 md:justify-end">
               <GraduationCap size={16} className="text-academic-deep-rose" />
-              <span>Ngôn ngữ và Văn hóa Nhật Bản</span>
+              <span>Ngôn ngữ và Văn hóa Anh</span>
             </div>
             <div className="flex items-center gap-2 md:justify-end">
               <BookOpenText size={16} className="text-academic-blue" />
