@@ -1,5 +1,18 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookOpenText, FileCheck2, GraduationCap, Menu, UserCircle } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  BookOpenText,
+  Compass,
+  FileCheck,
+  FileCheck2,
+  GraduationCap,
+  LayoutGrid,
+  Menu,
+  Sparkles,
+  UserCircle,
+  X,
+} from 'lucide-react';
 import HomeTab from './components/HomeTab';
 import ProjectsTab from './components/ProjectsTab';
 import EvidenceTable from './components/EvidenceTable';
@@ -13,13 +26,13 @@ export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigation = useMemo(() => [
-    ['Overview', '#overview'],
-    ['Profile', '#profile'],
-    ['Learning Map', '#learning-map'],
-    ['Assignments', '#assignments'],
-    ['Evidence', '#evidence'],
-    ['Rubric', '#rubric'],
-    ['Reflection', '#reflection'],
+    { id: 'overview', label: 'Tổng quan', href: '#overview', icon: LayoutGrid },
+    { id: 'profile', label: 'Hồ sơ', href: '#profile', icon: UserCircle },
+    { id: 'learning-map', label: 'Lộ trình', href: '#learning-map', icon: Compass },
+    { id: 'assignments', label: '6 Bài tập', href: '#assignments', icon: BookOpen },
+    { id: 'evidence', label: 'Minh chứng', href: '#evidence', icon: FileCheck },
+    { id: 'rubric', label: 'Rubric', href: '#rubric', icon: Award },
+    { id: 'reflection', label: 'Phản tư', href: '#reflection', icon: Sparkles },
   ], []);
 
   useEffect(() => {
@@ -51,7 +64,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = navigation.map(([, href]) => href.slice(1));
+    const sectionIds = navigation.map((item) => item.id);
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -93,44 +106,45 @@ export default function App() {
         Bỏ qua điều hướng
       </a>
 
-      {/* Redesigned Floating Pill Navbar */}
-      <header className="no-print fixed left-1/2 top-4 z-50 w-[95%] max-w-[1240px] -translate-x-1/2 transition-all duration-300">
-        <div className="glass-nav-pill flex items-center justify-between gap-3 rounded-full border border-white/70 bg-white/75 p-2 px-4 shadow-[0_12px_40px_rgba(36,58,94,0.10)] backdrop-blur-2xl transition-all duration-300 md:px-5">
-          {/* Logo Branding */}
+      {/* Redesigned Glass Floating Navbar */}
+      <header className="no-print fixed left-1/2 top-3.5 z-50 w-[96%] max-w-[1260px] -translate-x-1/2 transition-all duration-300">
+        <div className="glass-nav-pill flex items-center justify-between gap-3 rounded-full border border-white/80 bg-white/80 p-2 px-4 shadow-[0_12px_36px_rgba(36,58,94,0.08)] backdrop-blur-2xl transition-all duration-300 md:px-5">
+          {/* Logo & Branding */}
           <a href="#top" className="group flex min-w-0 items-center gap-3" aria-label="Về đầu trang">
-            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 ring-2 ring-academic-deep-rose/20 shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:ring-academic-deep-rose/40">
+            <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 ring-2 ring-academic-deep-rose/20 shadow-sm transition-all duration-300 group-hover:scale-105 group-hover:ring-academic-deep-rose/40">
               <img src="/logo.png" alt="Logo ULIS" className="h-full w-full object-contain" />
             </span>
             <span className="hidden min-w-0 sm:block">
-              <span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-academic-deep-rose">
-                English Language Portfolio
+              <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-academic-deep-rose">
+                Portfolio Học Tập
               </span>
               <span className="block truncate text-[11px] font-semibold text-academic-muted">
-                Công nghệ số & AI · ULIS - VNU
+                Ngôn ngữ & Công nghệ Số · ULIS
               </span>
             </span>
           </a>
 
-          {/* Desktop Nav Items */}
-          <nav className="hidden items-center gap-1 rounded-full border border-academic-deep-rose/10 bg-white/50 p-1.5 backdrop-blur-md lg:flex" aria-label="Điều hướng chính">
-            {navigation.map(([label, href]) => {
-              const isActive = activeSection === href.slice(1);
+          {/* Desktop Navigation Items with Icons & Vietnamese Labels */}
+          <nav className="hidden items-center gap-1 rounded-full border border-academic-deep-rose/10 bg-white/50 p-1.5 backdrop-blur-md shadow-2xs lg:flex" aria-label="Điều hướng chính">
+            {navigation.map(({ id, label, href, icon: Icon }) => {
+              const isActive = activeSection === id;
               return (
                 <a
                   key={href}
-                  className={`relative rounded-full px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.08em] transition-all duration-300 ${
+                  className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.06em] transition-all duration-300 ${
                     isActive
-                      ? 'bg-academic-deep-rose text-white shadow-md scale-[1.02]'
-                      : 'text-academic-muted hover:bg-white/70 hover:text-academic-ink'
+                      ? 'bg-academic-deep-rose text-white shadow-md shadow-academic-deep-rose/20 scale-[1.03]'
+                      : 'text-academic-muted hover:bg-white/80 hover:text-academic-ink'
                   }`}
                   href={href}
                   onClick={() => {
-                    setActiveSection(href.slice(1));
+                    setActiveSection(id);
                     setMobileMenuOpen(false);
                   }}
                   aria-current={isActive ? 'true' : undefined}
                 >
-                  {label}
+                  <Icon size={14} className={`transition-transform duration-300 group-hover:scale-110 ${isActive ? 'text-white' : 'text-academic-deep-rose/70'}`} />
+                  <span>{label}</span>
                 </a>
               );
             })}
@@ -140,7 +154,7 @@ export default function App() {
           <div className="flex items-center gap-2">
             <a
               href="#profile"
-              className="hidden items-center gap-2 rounded-full border border-academic-deep-rose/15 bg-white/60 py-1 pl-1.5 pr-3 text-xs font-bold text-academic-ink shadow-sm backdrop-blur-md transition-all hover:bg-white hover:shadow-md sm:flex"
+              className="hidden items-center gap-2 rounded-full border border-academic-deep-rose/15 bg-white/70 py-1 pl-1.5 pr-3 text-xs font-bold text-academic-ink shadow-xs backdrop-blur-md transition-all hover:bg-white hover:shadow-md sm:flex"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-academic-deep-rose/10 text-academic-deep-rose">
                 <UserCircle size={18} strokeWidth={2} />
@@ -148,30 +162,30 @@ export default function App() {
               <span className="hidden xl:inline">{student.name}</span>
             </a>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile Menu Toggle Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-academic-deep-rose/20 bg-white/80 text-academic-deep-rose shadow-sm transition hover:bg-white lg:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-academic-deep-rose/20 bg-white/80 text-academic-deep-rose shadow-xs transition hover:bg-white lg:hidden"
               aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
             >
-              <Menu size={20} strokeWidth={2} />
+              {mobileMenuOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Nav Dropdown Drawer */}
+        {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="mt-2.5 overflow-hidden rounded-3xl border border-white/80 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 lg:hidden">
-            <nav className="flex flex-col gap-1.5" aria-label="Điều hướng di động">
-              {navigation.map(([label, href]) => {
-                const isActive = activeSection === href.slice(1);
+          <div className="mt-2.5 overflow-hidden rounded-3xl border border-white/80 bg-white/95 p-4 shadow-2xl backdrop-blur-2xl transition-all duration-300 lg:hidden">
+            <nav className="flex flex-col gap-1" aria-label="Điều hướng di động">
+              {navigation.map(({ id, label, href, icon: Icon }) => {
+                const isActive = activeSection === id;
                 return (
                   <a
                     key={href}
                     href={href}
                     onClick={() => {
-                      setActiveSection(href.slice(1));
+                      setActiveSection(id);
                       setMobileMenuOpen(false);
                     }}
                     className={`flex items-center justify-between rounded-2xl px-4 py-3 text-xs font-extrabold uppercase tracking-wider transition-all ${
@@ -180,7 +194,10 @@ export default function App() {
                         : 'text-academic-muted hover:bg-academic-deep-rose/5 hover:text-academic-ink'
                     }`}
                   >
-                    <span>{label}</span>
+                    <div className="flex items-center gap-2.5">
+                      <Icon size={16} className={isActive ? 'text-white' : 'text-academic-deep-rose'} />
+                      <span>{label}</span>
+                    </div>
                     {isActive && <span className="h-2 w-2 rounded-full bg-white" />}
                   </a>
                 );
