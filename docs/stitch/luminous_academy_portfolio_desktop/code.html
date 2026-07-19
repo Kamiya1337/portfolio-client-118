@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nguyễn Thị Minh Anh | Academic Portfolio</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#ffd8ed",
+                        "inverse-primary": "#dcc66e",
+                        "inverse-on-surface": "#f5eeff",
+                        "surface": "#fdf7ff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#ece4ff",
+                        "primary-fixed-dim": "#dcc66e",
+                        "primary": "#6e5e0d",
+                        "background": "#fdf7ff",
+                        "secondary-container": "#fdd0ea",
+                        "on-tertiary-fixed": "#1c1c13",
+                        "on-background": "#1d192d",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#765469",
+                        "on-tertiary-fixed-variant": "#48473c",
+                        "on-primary-fixed": "#221b00",
+                        "on-surface": "#1d192d",
+                        "surface-container-low": "#f7f1ff",
+                        "tertiary-fixed": "#e6e3d3",
+                        "tertiary-container": "#ebe7d7",
+                        "on-primary-container": "#776617",
+                        "on-secondary-fixed-variant": "#5c3d51",
+                        "tertiary": "#605f53",
+                        "outline-variant": "#cdc6b3",
+                        "surface-dim": "#ded6f3",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#e5bad3",
+                        "surface-container": "#f2ebff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#79576c",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#2c1325",
+                        "surface-tint": "#6e5e0d",
+                        "outline": "#7c7766",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#f9e287",
+                        "on-primary-fixed-variant": "#534600",
+                        "on-surface-variant": "#4b4738",
+                        "tertiary-fixed-dim": "#cac7b8",
+                        "surface-bright": "#fdf7ff",
+                        "primary-container": "#fde68a",
+                        "surface-container-highest": "#e7defb",
+                        "inverse-surface": "#322d43",
+                        "on-tertiary-container": "#69675b",
+                        "surface-variant": "#e7defb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "container-padding": "40px",
+                        "margin-sm": "16px",
+                        "unit": "8px",
+                        "margin-md": "32px",
+                        "margin-lg": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Playfair Display"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background: radial-gradient(circle at top left, #fde68a 0%, #ffffff 40%, #ffd8ed 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(74, 69, 92, 0.04);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 left-0 w-full z-50 bg-surface/60 backdrop-blur-3xl border-b border-white/40 shadow-sm">
+<div class="flex justify-between items-center max-w-[1120px] mx-auto px-gutter py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">school</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md font-bold text-primary">Minh Anh</span>
+<span class="font-label-md text-[10px] uppercase tracking-widest text-on-surface-variant">ULIS - VNU Portfolio</span>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="#hero">Trang chủ</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-md text-label-md" href="#profile">Hồ sơ</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-md text-label-md" href="#learning-map">Năng lực</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-md text-label-md" href="#cases">Dự án</a>
+<a class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-md text-label-md" href="#evidence">Minh chứng</a>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2.5 rounded-full font-label-md text-label-md hover:scale-95 active:opacity-80 transition-all shadow-sm">
+                CV của tôi
+            </button>
+</div>
+</nav>
+<main class="max-w-[1120px] mx-auto px-gutter pt-32 pb-margin-lg">
+<!-- 1. Hero Section -->
+<section class="mb-margin-lg animate-fade-in" id="hero">
+<div class="glass-card rounded-xl p-margin-md md:p-12 relative overflow-hidden">
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary-container/30 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary-container/30 rounded-full blur-3xl"></div>
+<div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+<div>
+<div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-primary-container/40 text-on-primary-container font-label-md text-label-md mb-6">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                            PORTFOLIO / DIGITAL &amp; AI LEARNING
+                        </div>
+<h1 class="font-headline-xl text-headline-xl mb-4 text-on-surface">
+                            Hồ sơ học tập — <br/>
+<span class="text-primary italic">Nguyễn Thị Minh Anh</span>
+</h1>
+<p class="font-headline-md text-headline-md text-on-surface-variant mb-6">
+                            Japanese Language &amp; Culture Portfolio
+                        </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mb-8">
+                            Hành trình ghi lại quá trình ứng dụng công nghệ số và AI trong việc học tập, nghiên cứu văn hóa Nhật Bản và phát triển tư duy học thuật hiện đại.
+                        </p>
+<div class="flex flex-wrap gap-4">
+<a class="bg-primary text-on-primary px-8 py-3 rounded-xl flex items-center gap-2 font-label-md text-label-md hover:shadow-lg hover:shadow-primary/20 transition-all" href="#cases">
+                                Xem bài tập
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="glass-card border-white/60 px-8 py-3 rounded-xl flex items-center gap-2 font-label-md text-label-md hover:bg-white/80 transition-all" href="#evidence">
+                                Mở minh chứng
+                                <span class="material-symbols-outlined">description</span>
+</a>
+</div>
+</div>
+<div class="hidden md:block">
+<div class="glass-card p-4 rounded-xl rotate-3 hover:rotate-0 transition-transform duration-500">
+<img class="w-full h-[400px] object-cover rounded-lg shadow-inner" data-alt="A sophisticated digital abstract artwork featuring soft pastel pink and yellow waves, representing fluid learning and digital integration. Minimalist and professional with high-end lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2vCxb6xlXUFZ-iOnQjTCfYoLvIZDBGN9gV3Rta_Y1q8tZW1HcRjDUobj1MbloIFHNYEJ4wsu-QF8v35U_5Y9bFeA7Hw5yuc8cerCaFxmqBMv5n5_EyE8-kQKaLRRv6YeahF9abj6zl5C_EkHQ4Jp9-2mh04LxcS0y5vnHs_jtBhyiKU5rGuHqfrbcsenNGGrv7teVAVQbsBGvgNszBNFrUgONQr8Yp2O-7JyGqa8cko4RBzQs4HqMOw0mfXrdW8Cnu1IzuDCUhc_2"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Student Profile Section -->
+<section class="mb-margin-lg" id="profile">
+<h2 class="font-headline-lg text-headline-lg mb-margin-md text-center">Thông tin sinh viên</h2>
+<div class="grid md:grid-cols-3 gap-unit md:gap-gutter">
+<div class="md:col-span-1">
+<div class="glass-card p-4 rounded-xl h-full flex flex-col items-center">
+<div class="w-full aspect-[3/4] rounded-lg mb-6 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A professional and warm portrait of a young Vietnamese female student with short dark hair, wearing a white academic shirt, looking slightly away from the camera in a bright minimalist room. The image has a soft focus background and premium lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv_7iXnfb7eHKlB4JNMM9G_tZqV1TcvYeVTGLE6XLJa03Y35zjy1gsCSmjKvjWqrNnLLaDAkwtWf5UJ3hXrsBTWj3pFs4qsg-X1Pw5BTIMwNHYLQ-zXvJA68NahklsacT6tLYNq3-wg5yzjxVI2Lc4yV0XKcnwxMuCR0LVbws4Im2aKxFOkjBtdGzwe5P4CKlZswBGKiBXh2xxc44AIx4z-lS57IIbVERJSiN03nTxBrA8fT4QDNcberzmH_AoFxqgG2q4fqN6O9ej"/>
+</div>
+<div class="w-full px-4 text-center">
+<h3 class="font-headline-md text-headline-md mb-1">Nguyễn Thị Minh Anh</h3>
+<p class="font-label-md text-label-md text-primary uppercase tracking-widest mb-4">Sinh viên K59 ULIS</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2">
+<div class="glass-card p-8 rounded-xl h-full flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest">Giới thiệu &amp; Sở thích</span>
+<span class="material-symbols-outlined text-secondary">favorite</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-8 italic leading-relaxed">
+                                "Mình là sinh viên chuyên ngành Ngôn ngữ Nhật với niềm đam mê kết hợp ngôn ngữ và công nghệ. Trong kỷ nguyên số, mình tin rằng việc làm chủ các công cụ AI không chỉ là kỹ năng mà là một tư duy cần thiết để vươn tới những thành tựu học thuật mới."
+                            </p>
+<div class="grid grid-cols-2 gap-y-6">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Mã sinh viên</p>
+<p class="font-headline-md text-headline-md text-primary">25042276</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Chuyên ngành</p>
+<p class="font-headline-md text-headline-md text-primary">Ngôn ngữ Nhật Bản</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Trường</p>
+<p class="font-headline-md text-headline-md text-primary">ULIS - VNU</p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Niên khóa</p>
+<p class="font-headline-md text-headline-md text-primary">2023 - 2027</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Competency Framework Section -->
+<section class="mb-margin-lg" id="learning-map">
+<div class="flex flex-col md:flex-row items-end justify-between mb-margin-md gap-4">
+<div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-widest mb-2 block">Learning Index</span>
+<h2 class="font-headline-lg text-headline-lg">Bản đồ năng lực số</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm text-right">
+                    Sáu trụ cột năng lực nền tảng định hướng hành trình học tập hiện đại.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Skill 1 -->
+<div class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">folder_managed</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-black/5 block mb-2">01</span>
+<h3 class="font-headline-md text-headline-md mb-2">Quản lý dữ liệu</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tổ chức hệ thống tệp tin và lưu trữ đám mây khoa học.</p>
+</div>
+<!-- Skill 2 -->
+<div class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">search_check</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-black/5 block mb-2">02</span>
+<h3 class="font-headline-md text-headline-md mb-2">Khai thác thông tin</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Tìm kiếm và đánh giá nguồn tin học thuật tin cậy.</p>
+</div>
+<!-- Skill 3 -->
+<div class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-black/5 block mb-2">03</span>
+<h3 class="font-headline-md text-headline-md mb-2">Tư duy AI</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Ứng dụng Prompt Engineering vào giải quyết vấn đề.</p>
+</div>
+<!-- Skill 4 -->
+<div class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary">groups</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-black/5 block mb-2">04</span>
+<h3 class="font-headline-md text-headline-md mb-2">Hợp tác trực tuyến</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Làm việc nhóm hiệu quả trên môi trường số.</p>
+</div>
+<!-- Skill 5 -->
+<div class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary">auto_fix_high</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-black/5 block mb-2">05</span>
+<h3 class="font-headline-md text-headline-md mb-2">Sáng tạo nội dung</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Thiết kế sản phẩm số đa phương tiện ấn tượng.</p>
+</div>
+<!-- Skill 6 -->
+<div class="glass-card p-8 rounded-xl hover:translate-y-[-8px] transition-all duration-300">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary">gavel</span>
+</div>
+<span class="font-headline-xl text-headline-xl text-black/5 block mb-2">06</span>
+<h3 class="font-headline-md text-headline-md mb-2">Liêm chính học thuật</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sử dụng AI có trách nhiệm và tôn trọng bản quyền.</p>
+</div>
+</div>
+</section>
+<!-- 4. Academic Redesign Section -->
+<section class="mb-margin-lg" id="cases">
+<div class="text-center mb-margin-md">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest mb-2 block">Case Studies</span>
+<h2 class="font-headline-lg text-headline-lg">Hành trình học phần</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-4 max-w-2xl mx-auto">
+                    Sáu bài tập thực hành ghi lại quá trình chuyển hóa kiến thức thành sản phẩm số.
+                </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Case 1 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A clean top-down view of an organized desk with a MacBook, some Japanese textbooks, and a minimalist notebook. The lighting is airy and soft, using the pastel color palette. 4k resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASdDbRqBZArZgPdHwumyFEhbXVlkI6xmXnBvlCbNN1Mp8BLfjimcZ4mwv6wONSxyjvZNwSnm68Y4kxZZWMsmnKShNhxwySF5kPqRVRY6RvthLg0YC0nL1FmjhTVhXgBog2H2zWbfUJtTxfNEO8V2WoC4xWaxin2ZUb_PN3O1QLhsLwq07VNJ2HKv36kxv-RHkalXZIU7vhU32SDhswdMkvZEXI2fLE6wnbZpL6h1SNL4WskhPdmn5FeW_1lbj485hLzvHdeqyA5b5q"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container/40 text-on-primary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase">Case 01</span>
+<span class="text-green-600 flex items-center gap-1 font-bold text-[12px]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> HOÀN THÀNH
+                            </span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-3">Tổ chức dữ liệu học tập</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-3">Xây dựng cấu trúc thư mục tối ưu và quy tắc đặt tên tệp tiêu chuẩn cho nghiên cứu ngôn ngữ.</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary/10 text-primary py-2 rounded-lg font-label-md text-label-md hover:bg-primary/20 transition-all">Xem chi tiết</button>
+<button class="w-12 flex items-center justify-center bg-secondary-container/20 text-secondary py-2 rounded-lg hover:bg-secondary-container/40 transition-all">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Case 2 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of a computer screen showing academic search results and citations. The overall aesthetic is clean, soft, and scholarly, blending yellow and pink hues in the reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJdRLRcKiEFGPBeCHjzv7mMn2WgVeAXAwQZ6eQYhg9Io8yIVlFxu8_mILP6EM-DZmwftXmcOPZUn3rk1Qh2ff_ByQJ2NF3D9wvOaRyM0Bxricnyj_Co_7e86ALde6mpFMnhOumgv-yUGrsEgoGqa4fnzukLEMMNV8hiY1EQ7zBxbbiIUlRsnk6kEmxn8MRbyIWO89nCy2aHBBG5_9Lbz-wkPQvAfNZ-QGFWSdX4hDokWkh4onC3lCFlTn1sAaPthlb9KES_LBIhULP"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container/40 text-on-primary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase">Case 02</span>
+<span class="text-green-600 flex items-center gap-1 font-bold text-[12px]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> HOÀN THÀNH
+                            </span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-3">Đánh giá nguồn tin CRAAP</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-3">Sử dụng phương pháp CRAAP để phân tích tính tin cậy của các tài liệu số về văn hóa Nhật Bản.</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary/10 text-primary py-2 rounded-lg font-label-md text-label-md hover:bg-primary/20 transition-all">Xem chi tiết</button>
+<button class="w-12 flex items-center justify-center bg-secondary-container/20 text-secondary py-2 rounded-lg hover:bg-secondary-container/40 transition-all">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Case 3 -->
+<div class="glass-card rounded-xl overflow-hidden group">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="An abstract visualization of AI neural networks glowing softly in a golden yellow light, set against a soft pink background. Elegant and intellectual." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCdICJLXQQEzwpRlZNWaG_r62H1q6wU33cjHxzCoiwsN3uArRrOFBlxGq9i2X1vyEH2MrbfXF2RuOCuZM540O0vMNKXuGWaXcxfpZOCJoqdy4Ziuv7v_oHQjGXY5MxfFlDZDbqVIfbKWx9-zSU_BUV-VLpROIicT0mctZ-maEljCbYGL5rdLHbwHlMAzJTEe2lt6hljVL4yLdpQddrTIjaxXWZa6FpcfkJGkV_rIRLphC8H_pBH4FvCYw5aTZfpD_ZHqndChie3ap8"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<span class="bg-primary-container/40 text-on-primary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase">Case 03</span>
+<span class="text-green-600 flex items-center gap-1 font-bold text-[12px]">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> HOÀN THÀNH
+                            </span>
+</div>
+<h4 class="font-headline-md text-headline-md mb-3">Prompt Engineering AI</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 line-clamp-3">Phát triển các chuỗi câu lệnh hiệu quả để AI hỗ trợ dịch thuật và giải thích ngữ pháp phức tạp.</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary/10 text-primary py-2 rounded-lg font-label-md text-label-md hover:bg-primary/20 transition-all">Xem chi tiết</button>
+<button class="w-12 flex items-center justify-center bg-secondary-container/20 text-secondary py-2 rounded-lg hover:bg-secondary-container/40 transition-all">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-margin-md text-center">
+<button class="text-primary font-bold hover:underline font-label-md text-label-md">Xem tất cả 6 bài tập học phần</button>
+</div>
+</section>
+<!-- 5. Evidence Control Section -->
+<section class="mb-margin-lg" id="evidence">
+<div class="glass-card rounded-xl p-margin-md md:p-12">
+<div class="flex flex-col md:flex-row items-center gap-12 mb-margin-lg">
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="96" cy="96" fill="transparent" r="88" stroke="rgba(0,0,0,0.05)" stroke-width="12"></circle>
+<circle cx="96" cy="96" fill="transparent" r="88" stroke="url(#gradient)" stroke-dasharray="552.92" stroke-dashoffset="0" stroke-width="12"></circle>
+<defs>
+<lineargradient id="gradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#6e5e0d"></stop>
+<stop offset="100%" stop-color="#dcc66e"></stop>
+</lineargradient>
+</defs>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-xl text-headline-xl text-primary">100%</span>
+<span class="font-label-md text-[10px] uppercase font-bold text-on-surface-variant">Sẵn sàng</span>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left">
+<h2 class="font-headline-lg text-headline-lg mb-4">Hệ thống kiểm soát minh chứng</h2>
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-green-100 text-green-700 rounded-full font-label-md text-[12px] mb-6">
+<span class="material-symbols-outlined text-[16px]">verified</span> System Verified
+                        </div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6">Toàn bộ 6/6 minh chứng PDF và liên kết số đã được xác thực và cập nhật lên hệ thống lưu trữ trung tâm.</p>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full shadow-[0_0_10px_rgba(110,94,13,0.3)]"></div>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto scrollbar-hide">
+<table class="w-full text-left">
+<thead>
+<tr class="border-b border-on-surface-variant/10">
+<th class="py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Bài tập / Nhiệm vụ</th>
+<th class="py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Tệp PDF</th>
+<th class="py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Lưu trữ số</th>
+<th class="py-4 font-label-md text-label-md text-on-surface-variant uppercase tracking-wider text-right">Trạng thái</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-on-surface-variant/10">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="py-6">
+<p class="font-bold">01. Quản lý tệp tin</p>
+<p class="text-[12px] text-on-surface-variant uppercase">Chương 1</p>
+</td>
+<td class="py-6">
+<a class="flex items-center gap-2 text-primary font-medium hover:underline" href="#">
+<span class="material-symbols-outlined text-[18px]">attachment</span>
+                                        Bao_cao_C1.pdf
+                                    </a>
+</td>
+<td class="py-6">
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+                                        Google Drive
+                                    </a>
+</td>
+<td class="py-6 text-right">
+<span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-[12px] font-bold">ĐÃ NỘP</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="py-6">
+<p class="font-bold">02. Khai thác CRAAP</p>
+<p class="text-[12px] text-on-surface-variant uppercase">Chương 2</p>
+</td>
+<td class="py-6">
+<a class="flex items-center gap-2 text-primary font-medium hover:underline" href="#">
+<span class="material-symbols-outlined text-[18px]">attachment</span>
+                                        Evaluation_C2.pdf
+                                    </a>
+</td>
+<td class="py-6">
+<a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">cloud_done</span>
+                                        Google Drive
+                                    </a>
+</td>
+<td class="py-6 text-right">
+<span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-[12px] font-bold">ĐÃ NỘP</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- 6. Evaluation Criteria (Rubric) -->
+<section class="mb-margin-lg" id="rubric">
+<h2 class="font-headline-lg text-headline-lg mb-margin-md">Tiêu chí đánh giá</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-unit">
+<div class="glass-card p-6 rounded-xl border-l-4 border-primary">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-4">Hình thức</p>
+<p class="font-headline-md text-headline-md mb-2">Tính hệ thống</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Cách tổ chức danh mục và cấu trúc cây thư mục khoa học.</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-secondary">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-4">Nội dung</p>
+<p class="font-headline-md text-headline-md mb-2">Độ chính xác</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Khả năng khai thác và trích dẫn nguồn tin học thuật chuẩn mực.</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-primary-fixed-dim">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-4">Kỹ năng số</p>
+<p class="font-headline-md text-headline-md mb-2">Ứng dụng AI</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Sử dụng thành thạo và sáng tạo các công cụ trí tuệ nhân tạo.</p>
+</div>
+<div class="glass-card p-6 rounded-xl border-l-4 border-secondary-fixed">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase mb-4">Đạo đức</p>
+<p class="font-headline-md text-headline-md mb-2">Liêm chính</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Cam kết không đạo văn và trung thực trong học thuật số.</p>
+</div>
+</div>
+</section>
+<!-- 7. Reflection & Integrity Section -->
+<section class="mb-margin-lg" id="reflection">
+<div class="grid md:grid-cols-2 gap-gutter">
+<div class="glass-card p-8 rounded-xl relative overflow-hidden">
+<span class="material-symbols-outlined absolute top-4 right-4 text-primary/10 text-[120px]" style="font-variation-settings: 'FILL' 1;">format_quote</span>
+<div class="relative z-10">
+<h3 class="font-headline-md text-headline-md mb-6">Suy ngẫm &amp; Đúc kết</h3>
+<p class="font-body-lg text-body-lg italic leading-relaxed mb-6">
+                            "Công nghệ không thay thế quá trình tự học, nhưng nếu được sử dụng tỉnh táo, nó giúp người học chủ động và bứt phá giới hạn của chính mình. Đối với mình, mỗi bài tập không chỉ là một cột điểm, mà là một bước tiến nhỏ trong việc định hình chân dung một công dân số toàn cầu."
+                        </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-primary-container/30 text-primary text-[12px] font-bold rounded-full">#JapaneseLearning</span>
+<span class="px-3 py-1 bg-secondary-container/30 text-secondary text-[12px] font-bold rounded-full">#DigitalNative</span>
+<span class="px-3 py-1 bg-tertiary-container/30 text-tertiary text-[12px] font-bold rounded-full">#AIforEducation</span>
+</div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-xl border-t-4 border-primary">
+<h3 class="font-headline-md text-headline-md mb-6">Cam kết liêm chính</h3>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 rounded-lg bg-surface/40">
+<span class="material-symbols-outlined text-green-500">task_alt</span>
+<p class="font-body-md text-body-md">Mọi sản phẩm trong Portfolio đều do cá nhân thực hiện và được ghi chú rõ ràng các nguồn tham khảo.</p>
+</div>
+<div class="flex gap-4 p-4 rounded-lg bg-surface/40">
+<span class="material-symbols-outlined text-green-500">task_alt</span>
+<p class="font-body-md text-body-md">Sử dụng AI trong vai trò trợ lý hỗ trợ tư duy, không sao chép nguyên bản nội dung tạo ra từ máy tính.</p>
+</div>
+<div class="flex gap-4 p-4 rounded-lg bg-surface/40">
+<span class="material-symbols-outlined text-green-500">task_alt</span>
+<p class="font-body-md text-body-md">Tôn trọng bản quyền tác giả đối với mọi hình ảnh, âm thanh và tư liệu trích dẫn từ internet.</p>
+</div>
+</div>
+<div class="mt-8 flex items-center justify-between">
+<div class="text-right flex-1 pr-4">
+<p class="font-label-md text-label-md text-on-surface-variant uppercase">Xác nhận bởi</p>
+<p class="font-headline-md text-headline-md text-primary italic">Minh Anh</p>
+</div>
+<div class="w-16 h-16 rounded-full border-4 border-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[32px]">ink_pen</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low/80 backdrop-blur-xl border-t border-white/20">
+<div class="flex flex-col md:flex-row justify-between items-center max-w-[1120px] mx-auto px-gutter py-margin-md gap-unit">
+<div class="text-center md:text-left">
+<span class="font-headline-md text-headline-md text-primary font-bold">Minh Anh.</span>
+<p class="font-label-md text-label-md text-on-surface-variant mt-2">© 2024 Nguyễn Thị Minh Anh. Bản quyền được bảo lưu.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-secondary hover:text-primary transition-all hover:-translate-y-1" href="#">LinkedIn</a>
+<a class="text-secondary hover:text-primary transition-all hover:-translate-y-1" href="#">ResearchGate</a>
+<a class="text-secondary hover:text-primary transition-all hover:-translate-y-1" href="#">Google Scholar</a>
+<a class="text-secondary hover:text-primary transition-all hover:-translate-y-1" href="#">Email</a>
+</div>
+</div>
+</footer>
+<script>
+        // Smooth scroll for anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add subtle animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
